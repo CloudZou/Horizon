@@ -32,6 +32,10 @@
       "x-hot": {
         "threshold": 6.0,
         "topic_dedup": true
+      },
+      "casual-games": {
+        "threshold": 5.0,
+        "topic_dedup": true
       }
     }
   },
@@ -45,7 +49,8 @@
       "profile": [
         "ai-creator",
         "tech-news",
-        "growth-radar"
+        "growth-radar",
+        "casual-games"
       ]
     },
     "rss": [
@@ -228,7 +233,8 @@
         "category": "new-terms",
         "profile": [
           "growth-radar",
-          "ai-creator"
+          "ai-creator",
+          "casual-games"
         ]
       },
       {
@@ -239,8 +245,51 @@
         "profile": [
           "ai-creator",
           "tech-news",
-          "growth-radar"
+          "growth-radar",
+          "casual-games"
         ]
+      },
+      {
+        "name": "Google News · 小游戏 / TapTap / AI 游戏",
+        "url": "https://news.google.com/rss/search?q=TapTap%20OR%20%E5%B0%8F%E6%B8%B8%E6%88%8F%20OR%20%E5%BE%AE%E4%BF%A1%E5%B0%8F%E6%B8%B8%E6%88%8F%20OR%20%E6%8A%96%E9%9F%B3%E5%B0%8F%E6%B8%B8%E6%88%8F%20OR%20H5%E6%B8%B8%E6%88%8F%20OR%20AI%E6%B8%B8%E6%88%8F%20OR%20%E4%BC%91%E9%97%B2%E6%B8%B8%E6%88%8F%20when%3A1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "enabled": true,
+        "category": "games",
+        "profile": "casual-games"
+      },
+      {
+        "name": "Google News · browser / web games (EN)",
+        "url": "https://news.google.com/rss/search?q=%22browser%20game%22%20OR%20%22web%20game%22%20OR%20%22HTML5%20game%22%20OR%20%22vibe%20coded%22%20game%20OR%20Poki%20OR%20CrazyGames%20OR%20hypercasual%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "enabled": true,
+        "category": "games",
+        "profile": "casual-games"
+      },
+      {
+        "name": "触乐",
+        "url": "https://www.chuapp.com/feed",
+        "enabled": true,
+        "category": "games",
+        "profile": "casual-games"
+      },
+      {
+        "name": "Pocket Gamer",
+        "url": "https://www.pocketgamer.com/rss/",
+        "enabled": true,
+        "category": "games",
+        "profile": "casual-games"
+      },
+      {
+        "name": "MobileGamer.biz",
+        "url": "https://mobilegamer.biz/feed/",
+        "enabled": true,
+        "category": "games",
+        "profile": "casual-games"
+      },
+      {
+        "name": "itch.io Featured",
+        "url": "https://itch.io/feed/featured.xml",
+        "enabled": true,
+        "category": "games",
+        "profile": "casual-games"
       }
     ],
     "reddit": {
@@ -274,25 +323,35 @@
         "dannypostmaa",
         "rustybrick",
         "lilyray",
-        "aleyda"
+        "aleyda",
+        "DashHuang",
+        "zkyo",
+        "op7418"
       ],
       "keywords": [
         "(\"ai video\" OR seedance OR \"kling ai\" OR \"veo 3\" OR \"sora 2\" OR hailuo) min_faves:300 lang:en",
-        "(\"nano banana\" OR midjourney OR \"flux kontext\" OR \"gpt image\" OR \"image model\") min_faves:300 lang:en"
+        "(\"nano banana\" OR midjourney OR \"flux kontext\" OR \"gpt image\" OR \"image model\") min_faves:300 lang:en",
+        "(\"taptap play\" OR \"taptap maker\" OR 抖音兴趣卡 OR 抖音小站 OR \"bilibili toy\" OR 小红书小工具 OR 游点灵 OR 星匣)",
+        "(小游戏 OR H5游戏 OR 网页游戏) (AI OR Claude OR Codex OR Cursor OR vibe) min_faves:30",
+        "(\"vibe coded\" OR \"vibe coding\" OR \"made with AI\") (game OR \"browser game\") min_faves:300 lang:en"
       ],
       "fetch_limit": 4,
       "category": "x",
-      "profile": "x-hot"
+      "profile": [
+        "x-hot",
+        "casual-games"
+      ]
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 55,
+    "max_items": 65,
     "profile_order": [
       "ai-creator",
       "x-hot",
+      "casual-games",
       "growth-radar",
       "tech-news"
     ],
@@ -310,6 +369,13 @@
         "limit": 15,
         "categories": [
           "x-hot"
+        ]
+      },
+      "casual-games": {
+        "name": "休闲小游戏",
+        "limit": 12,
+        "categories": [
+          "casual-games"
         ]
       },
       "growth-radar": {

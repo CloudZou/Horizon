@@ -272,6 +272,7 @@ def test_appends_profiles_missing_from_configured_order() -> None:
         "tech-news",
         "tech-blog",
         "ai-creator",
+        "casual-games",
         "finance-news",
         "flightsim-news",
         "growth-radar",

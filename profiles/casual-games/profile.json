@@ -1,0 +1,16 @@
+{
+  "id": "casual-games",
+  "name": "Casual Games Radar",
+  "display_names": {"zh": "休闲小游戏雷达"},
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {"id": "summary", "type": "section", "tools": [], "primary": true},
+      {"id": "why_now", "type": "section", "tools": [], "optional": true},
+      {"id": "opportunity", "type": "section", "tools": [], "optional": true},
+      {"id": "community_discussion", "type": "section", "tools": [], "optional": true}
+    ]
+  }
+}

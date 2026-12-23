@@ -26,8 +26,8 @@
 
 ## 当前信息源（2026-12-23）
 
-模型 DeepSeek `deepseek-v4-flash`，只出中文日报，最多 55 条。限额按条目最终归入的 profile 算（`digest.group_by: profile`），
-不按来源：AI 视频 / 图像（`ai-creator`）15 条，X 热点（`x-hot`，6 分以上）15 条，社媒 / 新词 / SEO / GEO（`growth-radar`）15 条，科技 / 硬件（`tech-news`）10 条。
+模型 DeepSeek `deepseek-v4-flash`，只出中文日报，最多 65 条。限额按条目最终归入的 profile 算（`digest.group_by: profile`），
+不按来源：AI 视频 / 图像（`ai-creator`）15 条，X 热点（`x-hot`，6 分以上）15 条，休闲小游戏（`casual-games`，5 分以上）12 条，社媒 / 新词 / SEO / GEO（`growth-radar`）15 条，科技 / 硬件（`tech-news`）10 条。
 
 来源：
 
@@ -36,7 +36,8 @@
 - **自媒体 / 社媒**：Google News 搜“抖音 / 小红书 / 视频号 / 快手”和“TikTok / YouTube Shorts / X”，Social Media Today。
 - **SEO / GEO**：Google Search Central、Search Engine Roundtable、Search Engine Journal、Ahrefs、Google News 搜 GEO / AI Overviews。
 - **新词 / 新产品**：Product Hunt、GitHub Trending 日榜。
-- **X**：18 个账号（AI 视频图像厂商、AI 新功能爆料、做站、SEO）加 2 个关键词搜索（AI 视频、AI 生图，300 赞以上）。
+- **休闲小游戏**（`profiles/casual-games/`，本 fork 新增）：Google News 中英文小游戏 / 网页游戏搜索、触乐、Pocket Gamer、MobileGamer.biz、itch.io 精选；X 上 TapTap 的 @DashHuang、@zkyo 和 @op7418，加 3 个关键词搜索（TapTap Play / 抖音小站 / 小红书小工具 / B 站 Toy 等平台名，中文“AI 做小游戏”，英文 vibe coded game）。小游戏圈讨论点赞少，这一类不看热度压分。
+- **X**：21 个账号（AI 视频图像厂商、AI 新功能爆料、做站、SEO）加 2 个关键词搜索（AI 视频、AI 生图，300 赞以上）。
 
 `profiles/growth-radar/` 是这个 fork 新增的 profile：评估平台规则、新词、搜索引擎变化能不能带来流量，每条给一个“可做：……”。
 混合来源（IT之家、HN、GitHub Trending 等）由 AI 在三个 profile 里选一个。
