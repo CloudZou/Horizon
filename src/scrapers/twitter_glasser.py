@@ -67,6 +67,13 @@ class TwitterGlasserScraper(BaseScraper):
         super().__init__(config, http_client=None)
         self.config = config
         self._runner = runner or _run_cli
+        # handle (lowercase) -> profile route for accounts in user_routes
+        self._routes = {
+            user.strip().lstrip("@").lower(): route.profile
+            for route in config.user_routes
+            for user in route.users
+            if user.strip()
+        }
 
     async def fetch(self, since: datetime) -> FetchResult:
         result = FetchResult()
@@ -74,6 +81,13 @@ class TwitterGlasserScraper(BaseScraper):
             return result
 
         users = [u.strip().lstrip("@") for u in self.config.users if u.strip()]
+        listed = {u.lower() for u in users}
+        for route in self.config.user_routes:
+            for user in route.users:
+                handle = user.strip().lstrip("@")
+                if handle and handle.lower() not in listed:
+                    users.append(handle)
+                    listed.add(handle.lower())
         keywords = [k.strip() for k in self.config.keywords if k.strip()]
         if not users and not keywords:
             return result
@@ -182,7 +196,7 @@ class TwitterGlasserScraper(BaseScraper):
             content=text,
             author=row.get("author_name") or screen_name,
             published_at=published_at,
-            profile=self.config.profile,
+            profile=self._routes.get(screen_name.lower(), self.config.profile),
             metadata={
                 "tweet_id": tweet_id,
                 "screen_name": screen_name,

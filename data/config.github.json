@@ -340,6 +340,20 @@
       "profile": [
         "x-hot",
         "casual-games"
+      ],
+      "user_routes": [
+        {
+          "users": [
+            "bozhou_ai",
+            "yaohongan2025",
+            "Re7_AI",
+            "rionaifantasy"
+          ],
+          "profile": [
+            "growth-radar",
+            "casual-games"
+          ]
+        }
       ]
     }
   },
@@ -394,7 +408,8 @@
       }
     },
     "default_group": "other",
-    "default_group_limit": 3
+    "default_group_limit": 3,
+    "cross_profile_dedup": true
   },
   "webhook": {
     "enabled": false,
@@ -432,5 +447,21 @@
       }
     },
     "headers": ""
+  },
+  "signals": {
+    "ayi_radar": {
+      "enabled": true,
+      "score_bonus": 0.5
+    },
+    "topic_history": {
+      "enabled": true,
+      "path": "data/topic_history.json",
+      "lookback_days": 14
+    },
+    "new_terms": {
+      "enabled": true,
+      "directory": "data/new_terms",
+      "max_terms": 8
+    }
   }
 }

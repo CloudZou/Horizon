@@ -118,3 +118,35 @@ def test_missing_key_is_reported(monkeypatch):
     assert result.status == "failure"
     assert "credentials" in result.failures
     assert calls == []
+
+
+def test_user_routes_fetch_extra_accounts_with_their_own_profile(monkeypatch):
+    monkeypatch.setenv("GLASSER_API_KEY", "test")
+    rows = [_row(1, "acme", 2), _row(2, "Bozhou_AI", 3)]
+    calls = []
+    scraper = _scraper(
+        lambda body: (0, _run(rows), ""),
+        calls,
+        profile=["x-hot", "casual-games"],
+        user_routes=[{"users": ["@bozhou_ai", "acme"], "profile": ["growth-radar"]}],
+    )
+    result = asyncio.run(scraper.fetch(SINCE))
+
+    user_query = calls[0]["query"]
+    assert "from:bozhou_ai" in user_query
+    assert user_query.count("from:acme") == 1  # already listed, not added twice
+    profiles = {i.metadata["screen_name"]: i.profile for i in result.items}
+    assert profiles == {"acme": ["growth-radar"], "Bozhou_AI": ["growth-radar"]}
+
+
+def test_unrouted_accounts_keep_the_source_profile(monkeypatch):
+    monkeypatch.setenv("GLASSER_API_KEY", "test")
+    calls = []
+    scraper = _scraper(
+        lambda body: (0, _run([_row(1, "beta", 2)]), ""),
+        calls,
+        profile="x-hot",
+        user_routes=[{"users": ["bozhou_ai"], "profile": "growth-radar"}],
+    )
+    result = asyncio.run(scraper.fetch(SINCE))
+    assert [i.profile for i in result.items] == ["x-hot"]

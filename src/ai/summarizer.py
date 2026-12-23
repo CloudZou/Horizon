@@ -43,6 +43,54 @@ def _safe_url(value: object) -> Optional[str]:
     return html.escape(encoded, quote=True)
 
 
+def _signal_blocks(meta: dict, language: str) -> List[tuple[str, str]]:
+    """(title, text) notes from post-analysis signals stored in item metadata."""
+    zh = language == "zh"
+    blocks = []
+    ayi = meta.get("ayi_radar")
+    if isinstance(ayi, dict):
+        parts = []
+        if ayi.get("heat") is not None:
+            parts.append(f"热度 {ayi['heat']}" if zh else f"heat {ayi['heat']}")
+        if ayi.get("stage") == "golden" and ayi.get("hours_left") is not None:
+            parts.append(
+                f"写作窗口还剩约 {ayi['hours_left']} 小时"
+                if zh else f"writing window ~{ayi['hours_left']}h left"
+            )
+        if ayi.get("covered") is not None:
+            parts.append(
+                f"已有 {ayi['covered']} 位社员写过"
+                if zh else f"{ayi['covered']} members already covered it"
+            )
+        text = ("AI增长社雷达也在追：" if zh else "Also on the AI增长社 radar: ") + (
+            "，".join(parts) if zh else ", ".join(parts)
+        ) + ("。" if zh else ".")
+        angles = [
+            f"{a['angle']}（{a['hint']}）" if zh and a.get("hint")
+            else f"{a['angle']} ({a['hint']})" if a.get("hint")
+            else a["angle"]
+            for a in ayi.get("angles") or []
+            if isinstance(a, dict) and a.get("angle")
+        ]
+        if angles:
+            text += ("可写角度：" if zh else " Angles: ") + ("；" if zh else "; ").join(angles)
+        blocks.append(("中文创作者圈" if zh else "Creator buzz", text))
+    history = meta.get("topic_history")
+    if isinstance(history, dict) and history.get("first_seen") and history.get("days"):
+        first = str(history["first_seen"])
+        try:
+            month, day = int(first[5:7]), int(first[8:10])
+            first_zh = f"{month}月{day}日"
+        except ValueError:
+            first_zh = first
+        blocks.append((
+            "持续追踪" if zh else "Developing story",
+            f"首次上榜 {first_zh}，今天是第 {history['days']} 天。"
+            if zh else f"First in the digest on {first}; day {history['days']}.",
+        ))
+    return blocks
+
+
 def _pangu(text: str) -> str:
     """Insert a space between CJK and ASCII letters/digits (Pangu spacing)."""
     text = re.sub(rf"({_CJK})({_ASCII})", r"\1 \2", text)
@@ -384,6 +432,13 @@ class DailySummarizer:
                     block_title = _pangu(block_title)
                     block_content = _pangu(block_content)
                 lines.extend(["", f"**「{block_title}」** {block_content}"])
+
+        for signal_title, signal_text in _signal_blocks(meta, language):
+            signal_title = _escape_markdown(signal_title)
+            signal_text = _escape_markdown(signal_text)
+            if language == "zh":
+                signal_text = _pangu(signal_text)
+            lines.extend(["", f"**「{signal_title}」** {signal_text}"])
 
         sources = artifact.sources if artifact else []
         if sources:

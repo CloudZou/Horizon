@@ -464,3 +464,40 @@ def test_run_balances_after_twitter_reanalysis(tmp_path, monkeypatch) -> None:
     asyncio.run(orchestrator.run())
 
     assert enriched_ids == ["second"]
+
+
+def test_cross_profile_dedup_runs_one_extra_pass_over_all_profiles(monkeypatch) -> None:
+    orchestrator = make_orchestrator(DigestConfig(cross_profile_dedup=True))
+    items = [make_item("news", 9.0, "ai"), make_item("blog", 8.0, "blog")]
+    items[1].processing.classification.profile = "other-profile"
+    passes = []
+
+    async def dedup(input_items, *, log=True):  # type: ignore[no-untyped-def]
+        passes.append(sorted(item.id for item in input_items))
+        return input_items if len(input_items) == 1 else input_items[:1]
+
+    monkeypatch.setattr(orchestrator, "merge_topic_duplicates", dedup)
+    monkeypatch.setattr(orchestrator, "passes_profile_filter", lambda item, threshold=None: True)
+
+    result = asyncio.run(
+        orchestrator.filter_items(items, topic_dedup=True, apply_balance=False, log=False)
+    )
+
+    assert passes[-1] == ["blog", "news"]
+    assert [item.id for item in result.items] == ["news"]
+
+
+def test_cross_profile_dedup_is_off_by_default(monkeypatch) -> None:
+    orchestrator = make_orchestrator(DigestConfig())
+    items = [make_item("news", 9.0, "ai"), make_item("blog", 8.0, "blog")]
+    items[1].processing.classification.profile = "other-profile"
+    passes = []
+
+    async def dedup(input_items, *, log=True):  # type: ignore[no-untyped-def]
+        passes.append(len(input_items))
+        return input_items
+
+    monkeypatch.setattr(orchestrator, "merge_topic_duplicates", dedup)
+    monkeypatch.setattr(orchestrator, "passes_profile_filter", lambda item, threshold=None: True)
+    asyncio.run(orchestrator.filter_items(items, topic_dedup=True, apply_balance=False, log=False))
+    assert passes == [1, 1]

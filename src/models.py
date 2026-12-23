@@ -407,6 +407,13 @@ class TelegramConfig(BaseModel):
     channels: List[TelegramChannelConfig] = Field(default_factory=list)
 
 
+class TwitterUserRoute(BaseModel):
+    """X accounts whose posts are routed to their own profiles."""
+
+    users: List[str] = Field(min_length=1)
+    profile: ProfileRoute = None
+
+
 class TwitterConfig(BaseModel):
     """Twitter source configuration.
 
@@ -428,6 +435,9 @@ class TwitterConfig(BaseModel):
     max_replies_per_tweet: int = 3
     max_tweets_to_expand: int = 10
     reply_min_likes: int = 0
+    # Glasser mode only: accounts fetched alongside `users` whose posts take
+    # their own profile route instead of `profile`.
+    user_routes: List[TwitterUserRoute] = Field(default_factory=list)
     # Apify settings (used when mode == "apify")
     apify_token_env: str = "APIFY_TOKEN"
     actor_id: str = "altimis~scweet"
@@ -663,6 +673,9 @@ class DigestConfig(BaseModel):
     default_group: str = "other"
     default_group_limit: Optional[int] = Field(default=None, gt=0)
     profile_order: List[str] = Field(default_factory=list)
+    # After per-profile topic dedup, merge the same story across profiles too
+    # (one extra AI call over all candidates).
+    cross_profile_dedup: bool = False
 
     @field_validator("profile_order")
     @classmethod
@@ -674,6 +687,54 @@ class DigestConfig(BaseModel):
         return value
 
 
+class AyiRadarSignalConfig(BaseModel):
+    """Chinese creator-community buzz from AI增长社's public radar API.
+
+    Not a news source: its topics are matched against Horizon's own analyzed
+    items, which gain a note (heat, writing window, how many members already
+    covered it, suggested angles) and an optional score bonus while the topic
+    is still in its first-day window.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    url: str = "https://club.ayinotes.com/api/v1/radar"
+    score_bonus: float = Field(default=0.5, ge=0, le=2)
+    timeout_sec: float = Field(default=20.0, gt=0)
+
+
+class TopicHistoryConfig(BaseModel):
+    """Track each digest story across days (first seen, days on the digest)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    path: str = "data/topic_history.json"
+    lookback_days: int = Field(default=14, gt=0)
+    retain_days: int = Field(default=60, gt=0)
+
+
+class NewTermsConfig(BaseModel):
+    """Export newly emerged names from the digest for keyword research."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    directory: str = "data/new_terms"
+    max_terms: int = Field(default=8, gt=0, le=30)
+
+
+class SignalsConfig(BaseModel):
+    """Post-analysis signals that annotate or export the digest."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    ayi_radar: AyiRadarSignalConfig = Field(default_factory=AyiRadarSignalConfig)
+    topic_history: TopicHistoryConfig = Field(default_factory=TopicHistoryConfig)
+    new_terms: NewTermsConfig = Field(default_factory=NewTermsConfig)
+
+
 class Config(BaseModel):
     """Main configuration model."""
 
@@ -683,6 +744,7 @@ class Config(BaseModel):
     sources: SourcesConfig
     collection: CollectionConfig = Field(default_factory=CollectionConfig)
     digest: DigestConfig = Field(default_factory=DigestConfig)
+    signals: SignalsConfig = Field(default_factory=SignalsConfig)
     processing: ProcessingConfig = Field(default_factory=ProcessingConfig)
     display: DisplayConfig = Field(default_factory=DisplayConfig)
     extractors: Dict[str, ExtractorConfig] = Field(default_factory=dict)

@@ -62,8 +62,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Both directories are gitignored upstream; keep them in this fork.
-          for d in docs/_posts data/summaries; do
+          # Digests are gitignored upstream; keep them in this fork. The topic
+          # history is the next run's input; new_terms/latest.json is read by
+          # the local Google Trends scan.
+          for d in docs/_posts data/summaries data/topic_history.json data/new_terms; do
             if [ -d "$d" ]; then git add -f "$d"; fi
           done
           if git diff --cached --quiet; then

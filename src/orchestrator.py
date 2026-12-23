@@ -12,7 +12,7 @@ import httpx
 from rich.console import Console
 
 from .console_icons import get_icons
-from .models import Config, ContentItem
+from .models import Config, ContentItem, SignalsConfig
 from .storage.manager import StorageManager, safe_output_path
 from .services.email import EmailManager
 from .services.webhook import WebhookNotifier
@@ -197,6 +197,11 @@ class HorizonOrchestrator:
         )
         self.last_fetch_report: Optional[FetchReport] = None
 
+    @property
+    def _signals(self) -> SignalsConfig:
+        # MCP and tests may pass partial configs without a signals section.
+        return getattr(self.config, "signals", None) or SignalsConfig()
+
     @cached_property
     def ai_client(self) -> AIClient:
         """Share one client and account selection across the run's AI stages."""
@@ -284,6 +289,10 @@ class HorizonOrchestrator:
 
             # 7. Generate and save daily summaries for each configured language
             today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            await self.apply_digest_signals(
+                [item for item in important_items if item.processing and item.processing.artifacts],
+                today,
+            )
             for lang in self.config.ai.languages:
                 language_items = [
                     item for item in important_items
@@ -671,6 +680,8 @@ class HorizonOrchestrator:
                     )
                 else:
                     deduped_items.extend(profile_items)
+            if getattr(self.config.digest, "cross_profile_dedup", False) and len(profile_groups) > 1:
+                deduped_items = await self.merge_topic_duplicates(deduped_items, log=log)
             deduped_items.sort(key=filtering.score_of, reverse=True)
         topic_dedup_removed = len(threshold_items) - len(deduped_items)
 
@@ -702,6 +713,7 @@ class HorizonOrchestrator:
         log: bool = True,
     ) -> FilteringPipelineResult:
         """Select final digest items using the same stages for every entry point."""
+        await self.apply_ayi_radar_signal(items, threshold=threshold, log=log)
         initial = await self.filter_items(
             items,
             threshold=threshold,
@@ -724,6 +736,16 @@ class HorizonOrchestrator:
             eligible_count=len(eligible),
         )
 
+    def _effective_threshold(
+        self, item: ContentItem, threshold: Optional[float] = None
+    ) -> Optional[float]:
+        if threshold is not None or not item.processing:
+            return threshold
+        settings = self.config.processing.profile_settings.get(
+            item.processing.classification.profile
+        )
+        return settings.threshold if settings is not None else None
+
     def passes_profile_filter(
         self,
         item: ContentItem,
@@ -731,15 +753,88 @@ class HorizonOrchestrator:
     ) -> bool:
         if not item.processing or not item.processing.analysis:
             return False
-        profile_id = item.processing.classification.profile
-        settings = self.config.processing.profile_settings.get(profile_id)
-        effective_threshold = threshold
-        if effective_threshold is None and settings is not None:
-            effective_threshold = settings.threshold
+        effective_threshold = self._effective_threshold(item, threshold)
         if effective_threshold is None:
             return True
         score = item.processing.analysis.score
         return score is not None and score >= effective_threshold
+
+    async def apply_ayi_radar_signal(
+        self,
+        items: List[ContentItem],
+        *,
+        threshold: Optional[float] = None,
+        log: bool = True,
+    ) -> int:
+        """Mark items that AI增长社's radar also tracks (see processing.ayi_radar)."""
+        config = self._signals.ayi_radar
+        if not config.enabled or not items:
+            return 0
+        from .processing import ayi_radar
+
+        def near_threshold(item: ContentItem) -> bool:
+            analysis = item.processing.analysis if item.processing else None
+            if analysis is None or analysis.score is None:
+                return False
+            limit = self._effective_threshold(item, threshold)
+            return limit is None or analysis.score >= limit - max(config.score_bonus, 0.5)
+
+        if log:
+            self.console.print(f"{self.icons['merge']} Matching AI增长社 radar topics...")
+        matched = await ayi_radar.apply_signal(
+            items,
+            config=config,
+            complete=self.ai_client.complete,
+            is_candidate=near_threshold,
+            log=self.console.print if log else None,
+        )
+        if log:
+            self.console.print(f"   {matched} items also on the AI增长社 radar\n")
+        return matched
+
+    async def apply_digest_signals(self, items: List[ContentItem], today: str) -> None:
+        """Cross-day story tracking and new-term export for the final digest."""
+        signals = self._signals
+        if not items or not (signals.topic_history.enabled or signals.new_terms.enabled):
+            return
+        from datetime import date as _date
+        from .processing import new_terms, topic_history
+
+        day = _date.fromisoformat(today)
+        language = self.config.ai.languages[0] if self.config.ai.languages else None
+        if signals.topic_history.enabled:
+            try:
+                await topic_history.track(
+                    items,
+                    day,
+                    config=signals.topic_history,
+                    complete=self.ai_client.complete,
+                    language=language,
+                    log=self.console.print,
+                )
+            except AIProviderUnavailableError:
+                raise
+            except Exception as exc:
+                self.console.print(
+                    f"[yellow]{self.icons['warning']} Topic history skipped: {exc}[/yellow]"
+                )
+        if signals.new_terms.enabled:
+            try:
+                await new_terms.export(
+                    items,
+                    day,
+                    config=signals.new_terms,
+                    complete=self.ai_client.complete,
+                    language=language,
+                    log=self.console.print,
+                )
+            except AIProviderUnavailableError:
+                raise
+            except Exception as exc:
+                self.console.print(
+                    f"[yellow]{self.icons['warning']} New-term export skipped: {exc}[/yellow]"
+                )
+        self.console.print("")
 
     def apply_balanced_digest(
         self,
