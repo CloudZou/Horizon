@@ -1,22 +1,41 @@
 name: Deploy Docs
 
+# Builds docs/ with Jekyll and publishes it to Cloudflare Pages.
+# Needs repository secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and
+# CLOUDFLARE_ACCOUNT_ID. Optional repository variables:
+#   CF_PAGES_PROJECT  Pages project name (default: horizon)
+#   SITE_URL          public URL used for feeds and absolute links
+#                     (default: https://<project>.pages.dev)
+# Without the token the site is still built, so the workflow doubles as a check.
+
 on:
   push:
     branches: [main]
     paths: ['docs/**', 'skills/horizon/**', 'LICENSE', '.github/workflows/deploy-docs.yml']
   workflow_dispatch:
+  workflow_call:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+    concurrency:
+      group: cloudflare-pages-deploy
+      cancel-in-progress: false
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT || 'horizon' }}
+      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.pages.dev', vars.CF_PAGES_PROJECT || 'horizon') }}
+      HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
+        with:
+          # Called from the daily workflow after it pushed new digests:
+          # take the branch tip, not the commit that started the run.
+          ref: ${{ github.event_name == 'push' && github.sha || github.ref }}
 
       - name: Package Horizon skill
         run: |
@@ -24,11 +43,48 @@ jobs:
           git archive --format=zip --prefix=horizon/ --add-file=LICENSE \
             --output=docs/downloads/horizon-skill.zip HEAD:skills/horizon
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./docs
-          keep_files: true
-          publish_branch: gh-pages
-          enable_jekyll: true
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: docs
+
+      - name: Build site
+        working-directory: docs
+        env:
+          JEKYLL_ENV: production
+          JEKYLL_GITHUB_TOKEN: ${{ github.token }}
+          PAGES_REPO_NWO: ${{ github.repository }}
+        run: |
+          # Served from the domain root on Cloudflare, not /Horizon on github.io.
+          # exclude replaces _config.yml's list, so it repeats it.
+          cat > _config.cloudflare.yml <<EOF
+          url: "${SITE_URL%/}"
+          baseurl: ""
+          exclude:
+            - ".github"
+            - "node_modules"
+            - "Gemfile"
+            - "Gemfile.lock"
+            - "vendor"
+            - "_config.cloudflare.yml"
+          EOF
+          bundle exec jekyll build --config _config.yml,_config.cloudflare.yml --destination ../_site
+          test -f ../_site/index.html
+
+      - name: Deploy to Cloudflare Pages
+        if: env.HAS_CF_TOKEN == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if ! npx --yes wrangler@4 pages project list | grep -qw -- "$CF_PAGES_PROJECT"; then
+            npx --yes wrangler@4 pages project create "$CF_PAGES_PROJECT" --production-branch main
+          fi
+          npx --yes wrangler@4 pages deploy _site \
+            --project-name "$CF_PAGES_PROJECT" --branch main --commit-dirty=true
+
+      - name: Note skipped deploy
+        if: env.HAS_CF_TOKEN != 'true'
+        run: echo "::notice::CLOUDFLARE_API_TOKEN is not set; the site was built but not deployed."

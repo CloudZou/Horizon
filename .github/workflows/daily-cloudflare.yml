@@ -1,0 +1,78 @@
+name: Daily Horizon Summary
+
+# Runs Horizon once a day, commits the new digests to main (they are the
+# history Horizon reads back for later runs and the site's posts), then
+# publishes docs/ to Cloudflare Pages through deploy-docs.yml.
+# AI keys come from repository secrets; data/config.github.json picks the
+# provider, sources and profiles.
+
+on:
+  schedule:
+    # 23:00 UTC = 07:00 Asia/Shanghai.
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: horizon-daily
+  cancel-in-progress: false
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Prepare GitHub Actions config
+        run: cp data/config.github.json data/config.json
+
+      - name: Run Horizon
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          LWN_KEY: ${{ secrets.LWN_KEY }}
+          HORIZON_WEBHOOK_URL: ${{ secrets.HORIZON_WEBHOOK_URL }}
+        run: uv run horizon --hours 24
+
+      - name: Commit digests
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Both directories are gitignored upstream; keep them in this fork.
+          for d in docs/_posts data/summaries; do
+            if [ -d "$d" ]; then git add -f "$d"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No new digests to commit."
+            exit 0
+          fi
+          git commit -m "📝 Daily Summary: $(date -u +%F)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  deploy:
+    needs: summarize
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy-docs.yml
+    secrets: inherit

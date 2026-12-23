@@ -1,0 +1,6 @@
+# Builds docs/ the way GitHub Pages did (theme, jekyll-feed and the default
+# Pages plugins), so the site can be published to Cloudflare Pages instead.
+source "https://rubygems.org"
+
+gem "github-pages", group: :jekyll_plugins
+gem "webrick"
