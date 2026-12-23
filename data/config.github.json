@@ -8,8 +8,7 @@
     "max_tokens": 8192,
     "throttle_sec": 1,
     "languages": [
-      "zh",
-      "en"
+      "zh"
     ],
     "analysis_concurrency": 5,
     "enrichment_concurrency": 5
@@ -18,144 +17,321 @@
     "profiles_dir": "profiles",
     "default_profile": "tech-news",
     "profile_settings": {
+      "ai-creator": {
+        "threshold": 6.5,
+        "topic_dedup": true
+      },
       "tech-news": {
         "threshold": 7.0,
         "topic_dedup": true
       },
-      "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
-      },
-      "finance-news": {
-        "threshold": 7.0,
+      "growth-radar": {
+        "threshold": 6.0,
         "topic_dedup": true
       }
     }
   },
   "sources": {
-    "github": [
-      {
-        "type": "user_events",
-        "username": "karpathy",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "vllm-project",
-        "repo": "vllm",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "sgl-project",
-        "repo": "sglang",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
-        "enabled": true,
-        "profile": "tech-news"
-      }
-    ],
+    "github": [],
     "hackernews": {
       "enabled": true,
       "fetch_top_stories": 30,
       "min_score": 150,
-      "profile": "tech-news"
+      "category": "tech",
+      "profile": [
+        "ai-creator",
+        "tech-news",
+        "growth-radar"
+      ]
     },
     "rss": [
       {
-        "name": "Simon Willison",
-        "url": "https://simonwillison.net/atom/everything/",
+        "name": "Google News · AI video/image (EN)",
+        "url": "https://news.google.com/rss/search?q=%22AI%20video%22%20OR%20Sora%20OR%20Veo%20OR%20Kling%20OR%20Runway%20OR%20Seedance%20OR%20Hailuo%20OR%20Midjourney%20OR%20%22Nano%20Banana%22%20OR%20%22image%20model%22%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
         "enabled": true,
-        "category": "ai-tools",
+        "category": "ai-visual",
+        "profile": "ai-creator"
+      },
+      {
+        "name": "Google News · AI视频/生图 (中文)",
+        "url": "https://news.google.com/rss/search?q=AI%E8%A7%86%E9%A2%91%20OR%20%E6%96%87%E7%94%9F%E8%A7%86%E9%A2%91%20OR%20%E5%9B%BE%E7%94%9F%E8%A7%86%E9%A2%91%20OR%20%E5%8F%AF%E7%81%B5%20OR%20%E5%8D%B3%E6%A2%A6%20OR%20%E6%B5%B7%E8%9E%BAAI%20OR%20Seedance%20OR%20AI%E7%BB%98%E7%94%BB%20OR%20%E7%94%9F%E5%9B%BE%E6%A8%A1%E5%9E%8B%20when%3A1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "enabled": true,
+        "category": "ai-visual",
+        "profile": "ai-creator"
+      },
+      {
+        "name": "量子位",
+        "url": "https://www.qbitai.com/feed",
+        "enabled": true,
+        "category": "ai-visual",
+        "profile": [
+          "ai-creator",
+          "tech-news"
+        ]
+      },
+      {
+        "name": "Google AI Blog",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+        "enabled": true,
+        "category": "ai-visual",
+        "profile": [
+          "ai-creator",
+          "tech-news"
+        ]
+      },
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "enabled": true,
+        "category": "ai-visual",
+        "profile": [
+          "ai-creator",
+          "tech-news"
+        ]
+      },
+      {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/rss/",
+        "enabled": true,
+        "category": "tech",
+        "profile": [
+          "ai-creator",
+          "tech-news",
+          "growth-radar"
+        ]
+      },
+      {
+        "name": "爱范儿",
+        "url": "https://www.ifanr.com/feed",
+        "enabled": true,
+        "category": "tech",
+        "profile": [
+          "ai-creator",
+          "tech-news",
+          "growth-radar"
+        ]
+      },
+      {
+        "name": "少数派",
+        "url": "https://sspai.com/feed",
+        "enabled": true,
+        "category": "tech",
+        "profile": [
+          "ai-creator",
+          "tech-news",
+          "growth-radar"
+        ]
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/rss/index.xml",
+        "enabled": true,
+        "category": "tech",
+        "profile": [
+          "ai-creator",
+          "tech-news",
+          "growth-radar"
+        ]
+      },
+      {
+        "name": "Tom's Hardware",
+        "url": "https://www.tomshardware.com/feeds.xml",
+        "enabled": true,
+        "category": "tech",
         "profile": "tech-news"
       },
       {
-        "name": "vLLM Blog",
-        "url": "https://vllm.ai/blog/rss.xml",
+        "name": "Ars Technica",
+        "url": "https://feeds.arstechnica.com/arstechnica/index",
         "enabled": true,
-        "category": "llm-inference",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "category": "tech",
+        "profile": [
+          "tech-news",
+          "ai-creator"
+        ]
       },
       {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/feed/",
         "enabled": true,
-        "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "category": "tech",
+        "profile": [
+          "ai-creator",
+          "tech-news",
+          "growth-radar"
+        ]
       },
       {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "name": "Google News · 抖音/小红书/视频号",
+        "url": "https://news.google.com/rss/search?q=%E6%8A%96%E9%9F%B3%20OR%20%E5%B0%8F%E7%BA%A2%E4%B9%A6%20OR%20%E8%A7%86%E9%A2%91%E5%8F%B7%20OR%20%E5%BF%AB%E6%89%8B%20OR%20%E7%9F%AD%E8%A7%86%E9%A2%91%20%E7%88%86%E6%AC%BE%20OR%20%E7%83%AD%E7%82%B9%20OR%20%E6%96%B0%E8%A7%84%20OR%20%E7%AE%97%E6%B3%95%20OR%20%E6%B5%81%E9%87%8F%20when%3A1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
         "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
+        "category": "social",
+        "profile": "growth-radar"
+      },
+      {
+        "name": "Google News · TikTok/YouTube/X creators (EN)",
+        "url": "https://news.google.com/rss/search?q=TikTok%20OR%20%22YouTube%20Shorts%22%20OR%20Instagram%20OR%20%22X%20algorithm%22%20OR%20%22creator%20economy%22%20trend%20OR%20algorithm%20OR%20monetization%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "enabled": true,
+        "category": "social",
+        "profile": "growth-radar"
+      },
+      {
+        "name": "Social Media Today",
+        "url": "https://www.socialmediatoday.com/feeds/news/",
+        "enabled": true,
+        "category": "social",
+        "profile": "growth-radar"
+      },
+      {
+        "name": "Google Search Central Blog",
+        "url": "https://developers.google.com/search/blog/feed.xml",
+        "enabled": true,
+        "category": "seo-geo",
+        "profile": "growth-radar"
+      },
+      {
+        "name": "Search Engine Roundtable",
+        "url": "https://www.seroundtable.com/index.xml",
+        "enabled": true,
+        "category": "seo-geo",
+        "profile": "growth-radar"
+      },
+      {
+        "name": "Search Engine Journal",
+        "url": "https://www.searchenginejournal.com/feed/",
+        "enabled": true,
+        "category": "seo-geo",
+        "profile": "growth-radar"
+      },
+      {
+        "name": "Ahrefs Blog",
+        "url": "https://ahrefs.com/blog/feed/",
+        "enabled": true,
+        "category": "seo-geo",
+        "profile": "growth-radar"
+      },
+      {
+        "name": "Google News · GEO / AI search (EN)",
+        "url": "https://news.google.com/rss/search?q=%22generative%20engine%20optimization%22%20OR%20%22AI%20Overviews%22%20OR%20%22AI%20Mode%22%20OR%20%22LLM%20visibility%22%20OR%20%22AI%20search%20traffic%22%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "enabled": true,
+        "category": "seo-geo",
+        "profile": "growth-radar"
+      },
+      {
+        "name": "Product Hunt",
+        "url": "https://www.producthunt.com/feed",
+        "enabled": true,
+        "category": "new-terms",
+        "profile": [
+          "growth-radar",
+          "ai-creator"
+        ]
       },
       {
         "name": "GitHub Trending - Daily",
         "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
         "enabled": true,
-        "category": "github-trending",
-        "profile": "tech-news"
-      },
-      {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
-        "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
-      },
-      {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": true,
-        "category": "linux-kernel",
-        "profile": "tech-news"
+        "category": "new-terms",
+        "profile": [
+          "ai-creator",
+          "tech-news",
+          "growth-radar"
+        ]
       }
     ],
     "reddit": {
       "enabled": true,
+      "fetch_comments": 5,
       "subreddits": [
         {
-          "subreddit": "MachineLearning",
+          "subreddit": "StableDiffusion",
           "enabled": true,
           "sort": "hot",
           "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
+          "fetch_limit": 15,
+          "min_score": 100,
+          "category": "ai-visual",
+          "profile": "ai-creator"
         },
         {
-          "subreddit": "LocalLLaMA",
+          "subreddit": "comfyui",
           "enabled": true,
           "sort": "hot",
           "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
+          "fetch_limit": 15,
+          "min_score": 50,
+          "category": "ai-visual",
+          "profile": "ai-creator"
+        },
+        {
+          "subreddit": "aivideo",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 100,
+          "category": "ai-visual",
+          "profile": "ai-creator"
+        },
+        {
+          "subreddit": "SEO",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 30,
+          "category": "seo-geo",
+          "profile": "growth-radar"
+        },
+        {
+          "subreddit": "bigseo",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 20,
+          "category": "seo-geo",
+          "profile": "growth-radar"
+        },
+        {
+          "subreddit": "NewTubers",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 50,
+          "category": "social",
+          "profile": "growth-radar"
         }
       ],
-      "users": [],
-      "fetch_comments": 10
+      "users": []
     },
     "telegram": {
-      "enabled": true,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
-        }
+      "enabled": false,
+      "channels": []
+    },
+    "twitter": {
+      "enabled": false,
+      "users": [
+        "OpenAI",
+        "GoogleDeepMind",
+        "runwayml",
+        "pika_labs",
+        "Kling_ai",
+        "midjourney",
+        "fal",
+        "dannypostmaa",
+        "levelsio",
+        "rustybrick",
+        "lilyray"
+      ],
+      "keywords": [],
+      "fetch_limit": 10,
+      "category": "social",
+      "profile": [
+        "ai-creator",
+        "tech-news",
+        "growth-radar"
       ]
     }
   },
@@ -163,18 +339,55 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 45,
     "profile_order": [
-      "tech-news",
-      "tech-blog",
-      "finance-news"
+      "ai-creator",
+      "growth-radar",
+      "tech-news"
     ],
-    "category_groups": {},
+    "group_by": "category",
+    "category_groups": {
+      "ai-visual": {
+        "name": "AI 视频 / 图像",
+        "limit": 12,
+        "categories": [
+          "ai-visual"
+        ]
+      },
+      "tech": {
+        "name": "科技 / 硬件",
+        "limit": 10,
+        "categories": [
+          "tech"
+        ]
+      },
+      "social": {
+        "name": "自媒体 / 社媒",
+        "limit": 8,
+        "categories": [
+          "social"
+        ]
+      },
+      "seo-geo": {
+        "name": "SEO / GEO",
+        "limit": 8,
+        "categories": [
+          "seo-geo"
+        ]
+      },
+      "new-terms": {
+        "name": "新词 / 新产品",
+        "limit": 8,
+        "categories": [
+          "new-terms"
+        ]
+      }
+    },
     "default_group": "other",
-    "default_group_limit": null
+    "default_group_limit": 3
   },
   "webhook": {
-    "enabled": true,
+    "enabled": false,
     "url_env": "HORIZON_WEBHOOK_URL",
     "delivery": "summary_and_items",
     "overview_position": "last",

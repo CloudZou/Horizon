@@ -22,7 +22,22 @@
 | `CF_PAGES_PROJECT` | Variable（可选） | Pages 项目名，默认 `horizon` |
 | `SITE_URL` | Variable（可选） | 站点地址，用于 RSS 和绝对链接，默认 `https://<项目名>.pages.dev`；绑了自定义域名就填自定义域名 |
 
-信息源、模型、profile 在 `data/config.github.json` 里改。
+信息源、模型、profile 在 `data/config.github.json` 里改（它是用脚本生成的普通 JSON，直接改即可）。
+
+## 当前信息源（2026-12-23）
+
+模型 DeepSeek `deepseek-v4-flash`，只出中文日报，最多 45 条，按分类限额：
+
+- **AI 视频 / 图像**（12 条，profile `ai-creator`）：Google News 中英文关键词搜索、量子位、Google AI Blog、OpenAI News，Reddit r/StableDiffusion、r/comfyui、r/aivideo。
+- **科技 / 硬件**（10 条）：IT之家、爱范儿、少数派、The Verge、Tom's Hardware、Ars Technica、TechCrunch、Hacker News。
+- **自媒体 / 社媒**（8 条，profile `growth-radar`）：Google News 搜“抖音 / 小红书 / 视频号 / 快手”和“TikTok / YouTube Shorts / X”，Social Media Today，r/NewTubers。
+- **SEO / GEO**（8 条，`growth-radar`）：Google Search Central、Search Engine Roundtable、Search Engine Journal、Ahrefs、Google News 搜 GEO / AI Overviews，r/SEO、r/bigseo。
+- **新词 / 新产品**（8 条）：Product Hunt、GitHub Trending 日榜。
+
+`profiles/growth-radar/` 是这个 fork 新增的 profile：评估平台规则、新词、搜索引擎变化能不能带来流量，每条给一个“可做：……”。
+混合来源（IT之家、HN、GitHub Trending 等）由 AI 在三个 profile 里选一个。
+
+没接入的：X（需要 Apify，配好 `APIFY_TOKEN` secret 后把 `sources.twitter.enabled` 改成 true）、抖音站内热榜（没有稳定的免费 RSS）。
 
 ## 同步上游
 

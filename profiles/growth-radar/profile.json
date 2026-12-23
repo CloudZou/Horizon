@@ -1,0 +1,16 @@
+{
+  "id": "growth-radar",
+  "name": "Growth Radar",
+  "display_names": {"zh": "增长雷达：社媒热点 · 新词 · SEO/GEO"},
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {"id": "summary", "type": "section", "tools": [], "primary": true},
+      {"id": "why_now", "type": "section", "tools": [], "optional": true},
+      {"id": "opportunity", "type": "section", "tools": [], "optional": true},
+      {"id": "community_discussion", "type": "section", "tools": [], "optional": true}
+    ]
+  }
+}
