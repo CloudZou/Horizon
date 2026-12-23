@@ -275,6 +275,7 @@ def test_appends_profiles_missing_from_configured_order() -> None:
         "finance-news",
         "flightsim-news",
         "growth-radar",
+        "x-hot",
     ]
 
 

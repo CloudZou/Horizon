@@ -28,6 +28,10 @@
       "growth-radar": {
         "threshold": 5.5,
         "topic_dedup": true
+      },
+      "x-hot": {
+        "threshold": 6.0,
+        "topic_dedup": true
       }
     }
   },
@@ -278,20 +282,17 @@
       ],
       "fetch_limit": 4,
       "category": "x",
-      "profile": [
-        "ai-creator",
-        "tech-news",
-        "growth-radar"
-      ]
+      "profile": "x-hot"
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 40,
+    "max_items": 55,
     "profile_order": [
       "ai-creator",
+      "x-hot",
       "growth-radar",
       "tech-news"
     ],
@@ -302,6 +303,13 @@
         "limit": 15,
         "categories": [
           "ai-creator"
+        ]
+      },
+      "x-hot": {
+        "name": "X 热点",
+        "limit": 15,
+        "categories": [
+          "x-hot"
         ]
       },
       "growth-radar": {

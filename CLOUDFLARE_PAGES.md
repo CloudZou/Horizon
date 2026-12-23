@@ -26,8 +26,8 @@
 
 ## 当前信息源（2026-12-23）
 
-模型 DeepSeek `deepseek-v4-flash`，只出中文日报，最多 40 条。限额按条目最终归入的 profile 算（`digest.group_by: profile`），
-不按来源：AI 视频 / 图像（`ai-creator`）15 条，社媒 / 新词 / SEO / GEO（`growth-radar`）15 条，科技 / 硬件（`tech-news`）10 条。
+模型 DeepSeek `deepseek-v4-flash`，只出中文日报，最多 55 条。限额按条目最终归入的 profile 算（`digest.group_by: profile`），
+不按来源：AI 视频 / 图像（`ai-creator`）15 条，X 热点（`x-hot`，6 分以上）15 条，社媒 / 新词 / SEO / GEO（`growth-radar`）15 条，科技 / 硬件（`tech-news`）10 条。
 
 来源：
 
@@ -39,7 +39,10 @@
 - **X**：18 个账号（AI 视频图像厂商、AI 新功能爆料、做站、SEO）加 2 个关键词搜索（AI 视频、AI 生图，300 赞以上）。
 
 `profiles/growth-radar/` 是这个 fork 新增的 profile：评估平台规则、新词、搜索引擎变化能不能带来流量，每条给一个“可做：……”。
-混合来源（IT之家、HN、GitHub Trending、X 等）由 AI 在三个 profile 里选一个。
+混合来源（IT之家、HN、GitHub Trending 等）由 AI 在三个 profile 里选一个。
+
+X 的帖子全部走 `profiles/x-hot/`（本 fork 新增）：其他 profile 评的是新闻价值、明确不看热度，X 帖子几乎都过不了线；
+`x-hot` 把点赞、浏览和账号身份算进分数，看重正在火的玩法、新模型/工具名和可跟进的做法。
 
 ### X 通过 Glasser
 

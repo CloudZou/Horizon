@@ -1,0 +1,15 @@
+{
+  "id": "x-hot",
+  "name": "X Hot Radar",
+  "display_names": {"zh": "X 热点雷达"},
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {"id": "summary", "type": "section", "tools": [], "primary": true},
+      {"id": "why_hot", "type": "section", "tools": [], "optional": true},
+      {"id": "content_angle", "type": "section", "tools": [], "optional": true}
+    ]
+  }
+}
