@@ -1,0 +1,27 @@
+{% assign rp = include.post %}
+{% assign zh_posts = site.posts | where: "lang", "zh" %}
+{% for p in zh_posts %}{% if p.url == rp.url %}{% assign rp_idx = forloop.index0 %}{% endif %}{% endfor %}
+<section class="report" id="today">
+  <header class="report-head">
+    <div class="report-actions">
+      {% if include.mode == "post" %}
+        {% if rp_idx > 0 %}{% assign newer_i = rp_idx | minus: 1 %}<a class="glass" href="{{ zh_posts[newer_i].url | relative_url }}">后一天</a>{% endif %}
+        {% assign older_i = rp_idx | plus: 1 %}{% if zh_posts[older_i] %}<a class="glass" href="{{ zh_posts[older_i].url | relative_url }}">前一天</a>{% endif %}
+      {% else %}
+        <a class="glass" href="{{ rp.url | relative_url }}">单独打开</a>
+        <a class="glass" href="#archive">往期</a>
+      {% endif %}
+    </div>
+    <h1 class="report-title">热点雷达日报</h1>
+    <p class="report-sub">AI 视频图像 · X 热点 · 休闲小游戏 · 社媒 SEO/GEO · 科技</p>
+    <dl class="report-stats">
+      <div><dt>报告日期</dt><dd>{{ rp.date | date: "%m-%d" }}</dd></div>
+      <div><dt>扫描总数</dt><dd><span data-stat-total>—</span> 条</dd></div>
+      <div><dt>入选热点</dt><dd><span data-stat-selected>—</span> 条</dd></div>
+      <div><dt>生成时间</dt><dd>{{ rp.date | date: "%m-%d" }} 07:00</dd></div>
+    </dl>
+  </header>
+  <div class="report-body" data-digest>
+    {{ include.body }}
+  </div>
+</section>

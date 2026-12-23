@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% if page.collection == "posts" %}
+    {% capture page_title %}{{ page.date | date: "%Y-%m-%d" }} 热点雷达日报 · Horizon{% endcapture %}
+  {% elsif page.home %}
+    {% capture page_title %}Horizon · AI 热点雷达日报{% endcapture %}
+  {% else %}
+    {% capture page_title %}{{ page.title }} · Horizon{% endcapture %}
+  {% endif %}
+  <title>{{ page_title | strip }}</title>
+  <meta name="description" content="每天 07:00 自动生成的 AI 热点雷达：AI 视频图像、X 热帖、休闲小游戏、社媒与 SEO/GEO、科技硬件。">
+  <script>
+    (function () { try { var t = localStorage.getItem('hz-theme'); if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {} })();
+  </script>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop stop-color=%22%234f46e5%22/><stop offset=%221%22 stop-color=%22%237c3aed%22/></linearGradient></defs><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22url(%23g)%22/><circle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22/><circle cx=%2216%22 cy=%2216%22 r=%223%22 fill=%22white%22/></svg>">
+  <link rel="alternate" type="application/atom+xml" title="Horizon 热点雷达" href="{{ '/feed-zh.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/radar.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script src="{{ '/assets/js/radar.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</head>
+<body class="{% if page.home %}is-home{% elsif page.collection == 'posts' %}is-post{% else %}is-doc{% endif %}">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Horizon 首页">
+        <span class="brand-logo" aria-hidden="true"></span>
+        <span class="brand-name">Horizon<b>Radar</b></span>
+      </a>
+      <nav class="seg" aria-label="主导航">
+        <a href="{{ '/' | relative_url }}#today" {% if page.home %}class="on"{% endif %}><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>今日</a>
+        <a href="{{ '/' | relative_url }}#archive" {% if page.collection == 'posts' %}class="on"{% endif %}><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>往期</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="{{ '/feed-zh.xml' | relative_url }}" aria-label="RSS 订阅" title="RSS 订阅"><svg viewBox="0 0 24 24"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4"/></svg></a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色" title="切换深浅色"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button class="btn-primary" type="button" data-copy-page><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>复制链接</span></button>
+      </div>
+    </div>
+  </header>
+
+  {% if page.home %}
+    {{ content }}
+  {% elsif page.collection == "posts" %}
+    <main class="page">
+      {% include report.html post=page body=content mode="post" %}
+      <nav class="back-row"><a class="mini-link" href="{{ '/' | relative_url }}#archive">← 全部往期</a></nav>
+    </main>
+  {% else %}
+    <main class="doc"><article class="doc-body">{{ content }}</article></main>
+  {% endif %}
+
+  <footer class="footer">
+    <span>Horizon 热点雷达 · 每天 07:00（北京时间）自动更新</span>
+    <span class="footer-links">
+      <a href="{{ '/feed-zh.xml' | relative_url }}">RSS</a>
+      <a href="https://github.com/CloudZou/Horizon">GitHub</a>
+      <a href="{{ '/configuration' | relative_url }}">文档</a>
+    </span>
+  </footer>
+
+  <button class="totop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></button>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

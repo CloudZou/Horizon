@@ -1,0 +1,34 @@
+---
+layout: default
+title: Home
+home: true
+---
+{% assign zh_posts = site.posts | where: "lang", "zh" %}
+{% assign latest = zh_posts | first %}
+<main class="page">
+  {% if latest %}
+    {% include report.html post=latest body=latest.content mode="home" %}
+  {% else %}
+    <p class="empty">还没有日报，明天 07:00 见。</p>
+  {% endif %}
+
+  <section class="archive" id="archive">
+    <div class="group-head">
+      <h2>往期日报 <em>{{ zh_posts | size }} 期</em></h2>
+      <a class="mini-link" href="{{ '/feed-zh.xml' | relative_url }}">RSS 订阅</a>
+    </div>
+    <ol class="archive-list">
+      {% for post in zh_posts limit:90 %}
+      <li>
+        <a href="{{ post.url | relative_url }}">
+          <span class="num">{{ forloop.index }}</span>
+          <strong>{{ post.date | date: "%Y-%m-%d" }}</strong>
+          <span class="weekday" data-date="{{ post.date | date: '%Y-%m-%d' }}"></span>
+          {% if forloop.first %}<span class="pill pill-new">最新</span>{% endif %}
+          <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+</main>
