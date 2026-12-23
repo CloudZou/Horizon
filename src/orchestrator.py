@@ -25,6 +25,7 @@ from .scrapers.reddit import RedditScraper
 from .scrapers.telegram import TelegramScraper
 from .scrapers.twitter import TwitterScraper
 from .scrapers.twitter_playwright import TwitterPlaywrightScraper
+from .scrapers.twitter_glasser import TwitterGlasserScraper
 from .scrapers.openbb import OpenBBScraper
 from .scrapers.gdelt import GDELTScraper
 from .scrapers.google_news import GoogleNewsScraper
@@ -450,11 +451,13 @@ class HorizonOrchestrator:
                 telegram_scraper = TelegramScraper(self.config.sources.telegram, client)
                 tasks.append(self._fetch_with_progress("Telegram", telegram_scraper, since))
 
-            # Twitter (Apify or Playwright mode)
+            # Twitter (Apify, Playwright or Glasser mode)
             if self.config.sources.twitter and self.config.sources.twitter.enabled:
                 tw_cfg = self.config.sources.twitter
                 if tw_cfg.mode == "playwright":
                     twitter_scraper = TwitterPlaywrightScraper(tw_cfg)
+                elif tw_cfg.mode == "glasser":
+                    twitter_scraper = TwitterGlasserScraper(tw_cfg)
                 else:
                     twitter_scraper = TwitterScraper(tw_cfg, client)
                 tasks.append(self._fetch_with_progress("Twitter", twitter_scraper, since))
@@ -813,9 +816,9 @@ class HorizonOrchestrator:
         )
 
         async with httpx.AsyncClient(timeout=30.0) as client:
-            if tw_cfg.mode == "playwright":
+            if tw_cfg.mode in ("playwright", "glasser"):
                 self.console.print(
-                    "   [yellow]Reply expansion not yet supported in Playwright mode.[/yellow]"
+                    f"   [yellow]Reply expansion not yet supported in {tw_cfg.mode} mode.[/yellow]"
                 )
                 return
             scraper = TwitterScraper(tw_cfg, client)

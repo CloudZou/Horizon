@@ -26,18 +26,29 @@
 
 ## 当前信息源（2026-12-23）
 
-模型 DeepSeek `deepseek-v4-flash`，只出中文日报，最多 45 条，按分类限额：
+模型 DeepSeek `deepseek-v4-flash`，只出中文日报，最多 40 条。限额按条目最终归入的 profile 算（`digest.group_by: profile`），
+不按来源：AI 视频 / 图像（`ai-creator`）15 条，社媒 / 新词 / SEO / GEO（`growth-radar`）15 条，科技 / 硬件（`tech-news`）10 条。
 
-- **AI 视频 / 图像**（12 条，profile `ai-creator`）：Google News 中英文关键词搜索、量子位、Google AI Blog、OpenAI News，Reddit r/StableDiffusion、r/comfyui、r/aivideo。
-- **科技 / 硬件**（10 条）：IT之家、爱范儿、少数派、The Verge、Tom's Hardware、Ars Technica、TechCrunch、Hacker News。
-- **自媒体 / 社媒**（8 条，profile `growth-radar`）：Google News 搜“抖音 / 小红书 / 视频号 / 快手”和“TikTok / YouTube Shorts / X”，Social Media Today，r/NewTubers。
-- **SEO / GEO**（8 条，`growth-radar`）：Google Search Central、Search Engine Roundtable、Search Engine Journal、Ahrefs、Google News 搜 GEO / AI Overviews，r/SEO、r/bigseo。
-- **新词 / 新产品**（8 条）：Product Hunt、GitHub Trending 日榜。
+来源：
+
+- **AI 视频 / 图像**：Google News 中英文关键词搜索、量子位、Google AI Blog、OpenAI News。`profiles/ai-creator/analysis.md` 给视频/图像生成内容加 1 分。
+- **科技 / 硬件**：IT之家、爱范儿、少数派、The Verge、Tom's Hardware、Ars Technica、TechCrunch、Hacker News。
+- **自媒体 / 社媒**：Google News 搜“抖音 / 小红书 / 视频号 / 快手”和“TikTok / YouTube Shorts / X”，Social Media Today。
+- **SEO / GEO**：Google Search Central、Search Engine Roundtable、Search Engine Journal、Ahrefs、Google News 搜 GEO / AI Overviews。
+- **新词 / 新产品**：Product Hunt、GitHub Trending 日榜。
+- **X**：18 个账号（AI 视频图像厂商、AI 新功能爆料、做站、SEO）加 2 个关键词搜索（AI 视频、AI 生图，300 赞以上）。
 
 `profiles/growth-radar/` 是这个 fork 新增的 profile：评估平台规则、新词、搜索引擎变化能不能带来流量，每条给一个“可做：……”。
-混合来源（IT之家、HN、GitHub Trending 等）由 AI 在三个 profile 里选一个。
+混合来源（IT之家、HN、GitHub Trending、X 等）由 AI 在三个 profile 里选一个。
 
-没接入的：X（需要 Apify，配好 `APIFY_TOKEN` secret 后把 `sources.twitter.enabled` 改成 true）、抖音站内热榜（没有稳定的免费 RSS）。
+### X 通过 Glasser
+
+`sources.twitter.mode: "glasser"`（`src/scrapers/twitter_glasser.py`，本 fork 新增）调用 Glasser 的 X 搜索
+（`x /search-posts`，每页 $0.00065，搜不到不收费）。账号合并成 `(from:a OR from:b ...)` 查询，18 个账号 3 次搜索；
+每次搜索最多翻 3 页。实测一天约 5–11 次调用，每月约 $0.1–0.2。需要 secret `GLASSER_API_KEY`（在 app.glasser.ai 生成），
+工作流里会装 `@glasser-ai/cli`。没配 key 时 X 记为失败，其他来源照常。
+
+没接入的：Reddit（GitHub Actions 的 IP 被 Reddit 全部 403/429）、抖音站内热榜（没有稳定的免费 RSS）。
 
 ## 同步上游
 

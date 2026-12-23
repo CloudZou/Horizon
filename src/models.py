@@ -434,6 +434,11 @@ class TwitterConfig(BaseModel):
     # Playwright settings (used when mode == "playwright")
     cookie_dir: str = "data"
     cookie_file_pattern: str = "x_cookies_*.json"
+    # Glasser settings (used when mode == "glasser"): X post search, users
+    # batched into from: queries; key read from GLASSER_API_KEY by the CLI
+    glasser_provider: str = "x"
+    glasser_endpoint: str = "/search-posts"
+    glasser_max_pages: int = 3  # pages per search, newest first
 
 
 class OpenBBWatchlist(BaseModel):

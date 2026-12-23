@@ -18,7 +18,7 @@
     "default_profile": "tech-news",
     "profile_settings": {
       "ai-creator": {
-        "threshold": 6.5,
+        "threshold": 5.5,
         "topic_dedup": true
       },
       "tech-news": {
@@ -26,7 +26,7 @@
         "topic_dedup": true
       },
       "growth-radar": {
-        "threshold": 6.0,
+        "threshold": 5.5,
         "topic_dedup": true
       }
     }
@@ -240,78 +240,18 @@
       }
     ],
     "reddit": {
-      "enabled": true,
-      "fetch_comments": 5,
-      "subreddits": [
-        {
-          "subreddit": "StableDiffusion",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 15,
-          "min_score": 100,
-          "category": "ai-visual",
-          "profile": "ai-creator"
-        },
-        {
-          "subreddit": "comfyui",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 15,
-          "min_score": 50,
-          "category": "ai-visual",
-          "profile": "ai-creator"
-        },
-        {
-          "subreddit": "aivideo",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 15,
-          "min_score": 100,
-          "category": "ai-visual",
-          "profile": "ai-creator"
-        },
-        {
-          "subreddit": "SEO",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 15,
-          "min_score": 30,
-          "category": "seo-geo",
-          "profile": "growth-radar"
-        },
-        {
-          "subreddit": "bigseo",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 15,
-          "min_score": 20,
-          "category": "seo-geo",
-          "profile": "growth-radar"
-        },
-        {
-          "subreddit": "NewTubers",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 15,
-          "min_score": 50,
-          "category": "social",
-          "profile": "growth-radar"
-        }
-      ],
-      "users": []
+      "enabled": false,
+      "subreddits": [],
+      "users": [],
+      "fetch_comments": 0
     },
     "telegram": {
       "enabled": false,
       "channels": []
     },
     "twitter": {
-      "enabled": false,
+      "enabled": true,
+      "mode": "glasser",
       "users": [
         "OpenAI",
         "GoogleDeepMind",
@@ -319,15 +259,25 @@
         "pika_labs",
         "Kling_ai",
         "midjourney",
+        "LumaLabsAI",
+        "bfl_ml",
+        "StabilityAI",
         "fal",
-        "dannypostmaa",
+        "_akhaliq",
+        "testingcatalog",
+        "btibor91",
         "levelsio",
+        "dannypostmaa",
         "rustybrick",
-        "lilyray"
+        "lilyray",
+        "aleyda"
       ],
-      "keywords": [],
-      "fetch_limit": 10,
-      "category": "social",
+      "keywords": [
+        "(\"ai video\" OR seedance OR \"kling ai\" OR \"veo 3\" OR \"sora 2\" OR hailuo) min_faves:300 lang:en",
+        "(\"nano banana\" OR midjourney OR \"flux kontext\" OR \"gpt image\" OR \"image model\") min_faves:300 lang:en"
+      ],
+      "fetch_limit": 4,
+      "category": "x",
       "profile": [
         "ai-creator",
         "tech-news",
@@ -339,47 +289,33 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 45,
+    "max_items": 40,
     "profile_order": [
       "ai-creator",
       "growth-radar",
       "tech-news"
     ],
-    "group_by": "category",
+    "group_by": "profile",
     "category_groups": {
-      "ai-visual": {
+      "ai-creator": {
         "name": "AI 视频 / 图像",
-        "limit": 12,
+        "limit": 15,
         "categories": [
-          "ai-visual"
+          "ai-creator"
         ]
       },
-      "tech": {
+      "growth-radar": {
+        "name": "社媒 / 新词 / SEO / GEO",
+        "limit": 15,
+        "categories": [
+          "growth-radar"
+        ]
+      },
+      "tech-news": {
         "name": "科技 / 硬件",
         "limit": 10,
         "categories": [
-          "tech"
-        ]
-      },
-      "social": {
-        "name": "自媒体 / 社媒",
-        "limit": 8,
-        "categories": [
-          "social"
-        ]
-      },
-      "seo-geo": {
-        "name": "SEO / GEO",
-        "limit": 8,
-        "categories": [
-          "seo-geo"
-        ]
-      },
-      "new-terms": {
-        "name": "新词 / 新产品",
-        "limit": 8,
-        "categories": [
-          "new-terms"
+          "tech-news"
         ]
       }
     },
