@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-24",
+ "terms": [
+  {
+   "term": "seedance 2.6",
+   "why": "字节新视频模型接入 CapCut，4K 与运镜能力引发关注",
+   "url": "https://x.com/capcutapp/status/2135765405486694628"
+  },
+  {
+   "term": "kling 4.5 preview",
+   "why": "可灵新版本登顶 Artificial Analysis 视频榜，搜索热度高",
+   "url": "https://x.com/ArtificialAnlys/status/2135801064142385334"
+  },
+  {
+   "term": "claude opus 5.6",
+   "why": "新模型被数学家吐槽过度拦截，讨论度高",
+   "url": "https://www.ithome.com/1/046/602.htm"
+  },
+  {
+   "term": "gpt-ada",
+   "why": "OpenAI 展示可生成可编辑 3D 动画世界的新模型",
+   "url": "https://www.ithome.com/1/046/627.htm"
+  },
+  {
+   "term": "glm-5.4",
+   "why": "750B 开源权重模型发布，开发者关注度高",
+   "url": "https://x.com/testingcatalog/status/2135743638873288902"
+  },
+  {
+   "term": "gemini 4 neon",
+   "why": "Google 新模型被用于可视化与研究技能",
+   "url": "https://x.com/_philschmid/status/2135721025132519514"
+  },
+  {
+   "term": "kimi k3.2 flash",
+   "why": "Moonshot 新模型发布并引发 Hacker News 热议",
+   "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+  },
+  {
+   "term": "gpt-6.3",
+   "why": "OpenAI 新版本爆料，Sol/Luna 引发高浏览讨论",
+   "url": "https://x.com/TokenGremlin/status/2135701442388168760"
+  }
+ ]
+}

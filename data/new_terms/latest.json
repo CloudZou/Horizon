@@ -1,45 +1,45 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "terms": [
   {
-   "term": "gpt-6.3 astra",
-   "why": "OpenAI 新模型进入 ChatGPT 金融服务版，热度破 120 万浏览，版本号是明确的搜索词",
-   "url": "https://x.com/OpenAI/status/2135466129850249397"
-  },
-  {
    "term": "seedance 2.6",
-   "why": "HeyGen Computer 与多条创作者演示都提到该视频模型版本，正在被大量使用",
-   "url": "https://x.com/HeyGen/status/2135423369830961229"
-  },
-  {
-   "term": "opus 5.6",
-   "why": "多条演示帖涉及用该版本在 Blender 中生成 3D 视频和场景，是新的模型版本名称",
-   "url": "https://x.com/b1rkh0ff/status/2135413652853325923"
-  },
-  {
-   "term": "抖音小站",
-   "why": "抖音新上线的小游戏平台，可让 AI 小游戏进入推荐流，国内搜索需求集中",
-   "url": "https://x.com/2363yzzy/status/2135344343271477352"
+   "why": "字节新视频模型接入 CapCut，4K 与运镜能力引发关注",
+   "url": "https://x.com/capcutapp/status/2135765405486694628"
   },
   {
    "term": "kling 4.5 preview",
-   "why": "可灵官方展示新版本细微表情效果，并据报登顶榜单，版本名称值得占位",
-   "url": "https://x.com/Kling_ai/status/2135344617591816628"
+   "why": "可灵新版本登顶 Artificial Analysis 视频榜，搜索热度高",
+   "url": "https://x.com/ArtificialAnlys/status/2135801064142385334"
   },
   {
-   "term": "heygen computer",
-   "why": "HeyGen 新推出的面向 AI agent 的视频制作电脑，是全新硬件和产品名称",
-   "url": "https://x.com/HeyGen/status/2135423369830961229"
+   "term": "claude opus 5.6",
+   "why": "新模型被数学家吐槽过度拦截，讨论度高",
+   "url": "https://www.ithome.com/1/046/602.htm"
+  },
+  {
+   "term": "gpt-ada",
+   "why": "OpenAI 展示可生成可编辑 3D 动画世界的新模型",
+   "url": "https://www.ithome.com/1/046/627.htm"
+  },
+  {
+   "term": "glm-5.4",
+   "why": "750B 开源权重模型发布，开发者关注度高",
+   "url": "https://x.com/testingcatalog/status/2135743638873288902"
+  },
+  {
+   "term": "gemini 4 neon",
+   "why": "Google 新模型被用于可视化与研究技能",
+   "url": "https://x.com/_philschmid/status/2135721025132519514"
   },
   {
    "term": "kimi k3.2 flash",
-   "why": "Kimi 首款 Flash 档模型，支持百万上下文与图片视频输入，是全新型号",
-   "url": "https://www.ifanr.com/1703628?utm_source=rss&utm_medium=rss&utm_campaign"
+   "why": "Moonshot 新模型发布并引发 Hacker News 热议",
+   "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
   },
   {
-   "term": "gpt-6.2 cyber",
-   "why": "OpenAI 新发布的安全专用模型，宣称可自主发现路由器漏洞，名称很新",
-   "url": "https://www.ithome.com/1/046/191.htm"
+   "term": "gpt-6.3",
+   "why": "OpenAI 新版本爆料，Sol/Luna 引发高浏览讨论",
+   "url": "https://x.com/TokenGremlin/status/2135701442388168760"
   }
  ]
 }
