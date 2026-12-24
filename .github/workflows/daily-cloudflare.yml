@@ -8,8 +8,11 @@ name: Daily Horizon Summary
 
 on:
   schedule:
-    # 23:00 UTC = 07:00 Asia/Shanghai.
-    - cron: '0 23 * * *'
+    # Off the hour: GitHub delays or drops top-of-hour schedules under load.
+    # 22:47 UTC = 06:47 Asia/Shanghai (main run).
+    - cron: '47 22 * * *'
+    # 01:17 UTC = 09:17 Asia/Shanghai (backup; skipped if today's run succeeded).
+    - cron: '17 1 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -17,7 +20,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Scheduled runs go ahead only if no run has succeeded yet today (Asia/Shanghai
+  # day). Manual runs always go ahead.
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u -d "$(TZ=Asia/Shanghai date +%F) 00:00 +0800" +%FT%TZ)
+          done_today=$(gh api -X GET "repos/$REPO/actions/workflows/daily-cloudflare.yml/runs" \
+            -f status=success -f created=">=$since" -F per_page=20 \
+            --jq "[.workflow_runs[] | select(.id != $RUN_ID)] | length")
+          echo "successful runs since $since: $done_today"
+          if [ "$done_today" -gt 0 ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Today's digest already ran; skipping." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   summarize:
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
