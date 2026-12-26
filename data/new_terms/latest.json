@@ -1,45 +1,45 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "terms": [
   {
-   "term": "kling 4.5 preview",
-   "why": "可灵新版本预览被多次提及，并称登顶视频榜，版本名搜索需求正在形成。",
-   "url": "https://x.com/Kling_ai/status/2136114695824359438"
-  },
-  {
    "term": "seedance 2.6",
-   "why": "字节跳动 Seedance 新版本在多个创作案例和榜单信息中出现，属新模型版本词。",
-   "url": "https://x.com/xIrissy/status/2136065425121382490"
+   "why": "CapCut 官方接入并公布价格，多个作品与榜单同时提及，版本更新热度高。",
+   "url": "https://x.com/capcutapp/status/2136492054092124271"
   },
   {
-   "term": "nano banana 2",
-   "why": "Google 图像工具新版本名刚出现，虽细节待核实但搜索关注度高。",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQkI2d0NidHFFbURBWlo3UmhGQTBsdmRxemxHcHRMNG0tMVJjbE9VQ3RrWnJXazVnLVU1cmNlSFZwYW50bl9ZMU1XZlBJRExldmcyVktiN0NqSmZoTVUwaDBoSEEwWlhCMGpQUl9mYXE4OF9fRFRpdy14NW52VHNoSTI4VmI5WjRFODBqUElrczJfVXZ2TkRJQ1ZDclJhaEN2bWtFdWNrNA?oc=5"
+   "term": "kling 4.5",
+   "why": "可灵 4.5 预览版新版本名出现，图生视频多图参考引发搜索。",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5QZ2pqZjE1LUJUMnF6UE1MejRLMUc4MzNrM24tNDFpSm5jTFNxaFFCZ1ZqZjRYaEZ1TlFYZHRnR3BVUmJzSHhGSk0td3VuSlczdy1vNFFsNnFlanpJOFpjV2xyNktsdGc?oc=5"
+  },
+  {
+   "term": "grok 4.8",
+   "why": "AI 日报中出现 Grok 4.8 传闻，属于新模型版本线索。",
+   "url": "https://x.com/testingcatalog/status/2136408010096320841"
+  },
+  {
+   "term": "claude opus 5.6",
+   "why": "Anthropic 研究员公开提及的新版本名，易引发模型搜索。",
+   "url": "https://www.ithome.com/1/047/797.htm"
+  },
+  {
+   "term": "luma motion studio",
+   "why": "Luma Build 新推出的动画工作室功能，属新产品名。",
+   "url": "https://x.com/LumaLabsAI/status/2136469514711949464"
+  },
+  {
+   "term": "redminitool",
+   "why": "小红书面向 AI Agent 推出的官方 CLI 新工具名，具搜索新鲜度。",
+   "url": "https://x.com/leaf_sanren/status/2136650708330205466"
   },
   {
    "term": "抖音小站",
-   "why": "抖音新开放的互动内容/小游戏入口，多篇内容集中讨论申请与流量扶持。",
-   "url": "https://x.com/Zhangtongxue01/status/2136077528616124646"
+   "why": "开放竖屏、横屏和 PC 新入口并配套 CLI，是平台新入口名。",
+   "url": "https://x.com/AYi_AInotes/status/2136427178925457842"
   },
   {
-   "term": "抖音兴趣卡",
-   "why": "抖音新入口产品名，可用 AI 对话生成可玩卡片并进入信息流。",
-   "url": "https://x.com/Syquboj/status/2135983198920487300"
-  },
-  {
-   "term": "taptap play",
-   "why": "刚上线的 AI 小游戏发布渠道，开发者清单中反复出现。",
-   "url": "https://x.com/superdylan001/status/2136285802346996153"
-  },
-  {
-   "term": "qwen image 2.1 uncensored",
-   "why": "新发布的无审查图像模型，带有明确下载/试用搜索意图。",
-   "url": "https://x.com/hassantheedev/status/2136023053876236542"
-  },
-  {
-   "term": "violet phone",
-   "why": "新出现的 AI 手机原型产品名，具备全球科技媒体传播和搜索潜力。",
-   "url": "https://www.ifanr.com/1704327?utm_source=rss&utm_medium=rss&utm_campaign"
+   "term": "chinamaxxing",
+   "why": "报道中出现的新兴网络热词，可能带来全球搜索增量。",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPSWNDLTFSVGFRMkpTbGJHYjlVbVF0Tm91WkNEVHdZX2hpU255S0ZBY2tvclpwaHRHQ2RIdzBEQkIxMWp4RnZWZzcycW5mNjdnQmgteXVwbnpmUXctMlA0cUItT201VWFTYzNSZTU5UERxTUd5cElPLWFVQ04tbW8xTEd6VG9MXy1fYzFJNzFqbnlfLTlaVmJpbmhJR19vN2lXc20yd1dfMWhXTFR1cmNoaTU2TXkxc21hTXFzbDYtLXVkQ2tSV2Q1X01ra1F1emxTOE1QVlNady1fS2thQm9EdWZLYjFMNmZadGZBWg?oc=5"
   }
  ]
 }
