@@ -1,45 +1,45 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "terms": [
   {
    "term": "seedance 2.6",
-   "why": "CapCut 官方接入并公布价格，多个作品与榜单同时提及，版本更新热度高。",
-   "url": "https://x.com/capcutapp/status/2136492054092124271"
+   "why": "多条目集中出现的新视频模型版本，二创与工具上线带动搜索。",
+   "url": "https://x.com/ChillaiKalan__/status/2136693528051007871"
   },
   {
-   "term": "kling 4.5",
-   "why": "可灵 4.5 预览版新版本名出现，图生视频多图参考引发搜索。",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5QZ2pqZjE1LUJUMnF6UE1MejRLMUc4MzNrM24tNDFpSm5jTFNxaFFCZ1ZqZjRYaEZ1TlFYZHRnR3BVUmJzSHhGSk0td3VuSlczdy1vNFFsNnFlanpJOFpjV2xyNktsdGc?oc=5"
+   "term": "midjourney v9",
+   "why": "Midjourney 新版本名，角色重绘作品提供传播热度。",
+   "url": "https://x.com/azed_ai/status/2136733550225596717"
   },
   {
-   "term": "grok 4.8",
-   "why": "AI 日报中出现 Grok 4.8 传闻，属于新模型版本线索。",
-   "url": "https://x.com/testingcatalog/status/2136408010096320841"
+   "term": "hbm4e",
+   "why": "SK 海力士宣布研发完成并量产的新一代 HBM 产品名。",
+   "url": "https://www.ithome.com/1/048/009.htm"
   },
   {
-   "term": "claude opus 5.6",
-   "why": "Anthropic 研究员公开提及的新版本名，易引发模型搜索。",
-   "url": "https://www.ithome.com/1/047/797.htm"
+   "term": "seedance 2.6 flash",
+   "why": "Seedance 2.6 的 Flash 变体上线 CapCut Web，属于新版本名。",
+   "url": "https://x.com/ChillaiKalan__/status/2136693528051007871"
   },
   {
-   "term": "luma motion studio",
-   "why": "Luma Build 新推出的动画工作室功能，属新产品名。",
-   "url": "https://x.com/LumaLabsAI/status/2136469514711949464"
+   "term": "macos 27 raspberry pi 5",
+   "why": "Malum 与 Pectin 让 macOS 27 原生跑在树莓派 5，组合搜索明确。",
+   "url": "https://www.tomshardware.com/raspberry-pi/macos-27-runs-natively-on-a-raspberry-pi-5-with-a-single-command-open-source-project-malum-and-pectin-tools-use-custom-metal-drivers-and-kernelcache-translation-no-emulation-required"
   },
   {
-   "term": "redminitool",
-   "why": "小红书面向 AI Agent 推出的官方 CLI 新工具名，具搜索新鲜度。",
-   "url": "https://x.com/leaf_sanren/status/2136650708330205466"
+   "term": "nano banana 3",
+   "why": "Google Flow 自动化玩法中提到的图像模型新版本名。",
+   "url": "https://x.com/ladprofit/status/2136813762904814031"
   },
   {
-   "term": "抖音小站",
-   "why": "开放竖屏、横屏和 PC 新入口并配套 CLI，是平台新入口名。",
-   "url": "https://x.com/AYi_AInotes/status/2136427178925457842"
+   "term": "seed3d 3.0",
+   "why": "Dreamina 的单图转 3D 新版本工具，配合角色一致性工作流传播。",
+   "url": "https://x.com/YaseenK7212/status/2136700798687940727"
   },
   {
-   "term": "chinamaxxing",
-   "why": "报道中出现的新兴网络热词，可能带来全球搜索增量。",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPSWNDLTFSVGFRMkpTbGJHYjlVbVF0Tm91WkNEVHdZX2hpU255S0ZBY2tvclpwaHRHQ2RIdzBEQkIxMWp4RnZWZzcycW5mNjdnQmgteXVwbnpmUXctMlA0cUItT201VWFTYzNSZTU5UERxTUd5cElPLWFVQ04tbW8xTEd6VG9MXy1fYzFJNzFqbnlfLTlaVmJpbmhJR19vN2lXc20yd1dfMWhXTFR1cmNoaTU2TXkxc21hTXFzbDYtLXVkQ2tSV2Q1X01ra1F1emxTOE1QVlNady1fS2thQm9EdWZLYjFMNmZadGZBWg?oc=5"
+   "term": "kling 4.5 preview",
+   "why": "对比帖中出现的新预览版本名，属于可搜索的模型版本更新。",
+   "url": "https://x.com/ChillaiKalan__/status/2136747756836290740"
   }
  ]
 }
